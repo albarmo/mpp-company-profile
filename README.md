@@ -1,3 +1,32 @@
+## MPP Database Status
+
+Contoh aplikasi Next.js + MongoDB yang sudah dirapikan mengikuti standar frontend
+di `.agents/references/frontend-development-standardization.md`.
+
+Struktur utama:
+
+```txt
+src/
+├── app/
+├── features/
+│   └── database-status/
+│       ├── components/
+│       ├── constants/
+│       ├── services/
+│       └── types/
+├── lib/
+├── pages/
+└── styles/
+```
+
+Prinsip yang diterapkan:
+
+- page hanya menjadi komposisi feature;
+- koneksi MongoDB dicek melalui service layer;
+- data response dan props memakai TypeScript type;
+- error teknis tidak ditampilkan mentah ke user;
+- konfigurasi quality check tersedia lewat lint, typecheck, format, dan build.
+
 ## Example app using MongoDB
 
 [MongoDB](https://www.mongodb.com/) is a general purpose, document-based, distributed database built for modern application developers and for the cloud era. This example will show you how to connect to and use MongoDB as your backend for your Next.js app.
@@ -35,10 +64,10 @@ Set up a MongoDB database either locally or with [MongoDB Atlas for free](https:
 
 ### Set up environment variables
 
-Copy the `env.local.example` file in this directory to `.env.local` (which will be ignored by Git):
+Copy the `.env.example` file in this directory to `.env.local` (which will be ignored by Git):
 
 ```bash
-cp .env.local.example .env.local
+cp .env.example .env.local
 ```
 
 Set each variable on `.env.local`:
@@ -56,6 +85,15 @@ yarn dev
 # or
 pnpm install
 pnpm dev
+```
+
+Quality checks:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run format:check
 ```
 
 Your app should be up and running on [http://localhost:3000](http://localhost:3000)! If it doesn't work, post on [GitHub discussions](https://github.com/vercel/next.js/discussions).
